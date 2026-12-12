@@ -20,7 +20,10 @@ class Banner extends Component
     public function __construct(
         public ?array $scripts = null,
         public ?string $privacyPolicyUrl = null,
-    ) {}
+    ) {
+        // Here, not in render(): a component's public properties replace view data of the same name.
+        $this->privacyPolicyUrl ??= config('cookies.privacy_policy_url');
+    }
 
     public function shouldRender(): bool
     {
@@ -63,7 +66,6 @@ class Banner extends Component
                 'categories' => mb_strtolower(implode(', ', array_map(fn (string $key): string => $consent->label($key), $defaults))),
             ]),
             'showCookieList' => (bool) config('cookies.show_cookie_list', false),
-            'privacyPolicyUrl' => $this->privacyPolicyUrl ?? config('cookies.privacy_policy_url'),
             'config' => [
                 'cookieName' => (string) config('cookies.cookie_name'),
                 'lifetime' => (int) config('cookies.lifetime', 365),

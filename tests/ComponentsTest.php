@@ -82,6 +82,19 @@ class ComponentsTest extends TestCase
             ->assertSee('<code>cookie_preferences</code>', false);
     }
 
+    public function test_the_privacy_link_comes_from_the_config_unless_the_component_is_given_one(): void
+    {
+        config(['cookies.privacy_policy_url' => '/privacy']);
+        $this->withConsentCookie(null);
+
+        $html = (string) $this->blade('<x-cookie-consent />');
+        $this->assertSame(2, substr_count($html, 'href="/privacy"'), 'In the banner and the settings window.');
+
+        $this->blade('<x-cookie-consent privacy-policy-url="/privacy-policy" />')
+            ->assertSee('href="/privacy-policy"', false)
+            ->assertDontSee('href="/privacy"', false);
+    }
+
     public function test_the_privacy_link_is_hidden_without_a_url(): void
     {
         $this->withConsentCookie(null);

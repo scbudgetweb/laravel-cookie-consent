@@ -1,5 +1,9 @@
 # Changelog
 
+## 1.1.1 - 2026-12-12
+
+- Fixed: the `privacy_policy_url` option was ignored unless the link was also given on `<x-cookie-consent />`, so the banner and settings window had no privacy policy link.
+
 ## 1.1.0 - 2026-11-15
 
 - Reject all now has the same style as Accept all, so neither choice looks preferred (UK ICO consent guidance).
